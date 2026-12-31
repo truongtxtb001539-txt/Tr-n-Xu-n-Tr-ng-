@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portfolio của Trần Xuân Trường — sinh viên năm cuối ngành Công nghệ Thông tin – Phát triển phần mềm, FPT PolySchool." />
+<link rel="icon" href="data:," />
+<title>Portfolio của Trần Xuân Trường</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6fb; --surface:#ffffff; --surface-2:#eef1f8;
+    --ink:#10182e; --muted:#5a647d; --line:#dde3ef;
+    --navy:#0d1730; --navy-2:#16234a;
+    --orange:#f26a1b; --orange-soft:#ffe9db;
+    --blue:#2456d6; --blue-soft:#e3ebff;
+    --green:#0e8a5f; --green-soft:#dcf3e9;
+    --violet:#6d3bd1; --violet-soft:#ece4ff;
+    --shadow:0 18px 45px rgba(16,24,46,.10);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0f1f; --surface:#121a30; --surface-2:#18223d;
+      --ink:#eef1fa; --muted:#a7b0c7; --line:#263252;
+      --navy:#0d1730; --navy-2:#1a2a57;
+      --orange:#ff8438; --orange-soft:#3a2415;
+      --blue:#7ea2ff; --blue-soft:#1d2c55;
+      --green:#4cc79a; --green-soft:#12352a;
+      --violet:#b79aff; --violet-soft:#2b1f4d;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:16px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.01em;margin-right:auto;min-height:44px}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.85rem;
+    box-shadow:inset 0 -3px 0 var(--orange);
+  }
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;line-height:1.2}
+  .nav-links{display:flex;gap:4px}
+  .nav-links a{
+    text-decoration:none;font-weight:600;font-size:.92rem;color:var(--muted);
+    padding:10px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--surface-2)}
+  .nav-cta{
+    text-decoration:none;font-weight:700;font-size:.92rem;color:#fff;background:var(--orange);
+    padding:10px 18px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center;flex:none;
+  }
+  .nav-cta:hover{filter:brightness(1.06)}
+  .menu-btn{
+    display:none;width:44px;height:44px;border-radius:999px;flex:none;
+    align-items:center;justify-content:center;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);
+  }
+  @media (max-width:880px){
+    .nav-inner{position:relative;gap:10px}
+    .brand{min-width:0}
+    .brand small{display:none}
+    .brand>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .nav-links{
+      display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:60;
+      flex-direction:column;gap:2px;padding:10px;
+      background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{min-height:44px;padding:10px 14px;border-radius:12px}
+    .menu-btn{display:inline-flex}
+  }
+  @media (max-width:420px){
+    .nav-inner{gap:8px}
+    .brand{font-size:.94rem;gap:8px}
+    .nav-cta{padding-inline:14px}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(560px 320px at 88% -10%,rgba(242,106,27,.35),transparent 65%),
+      radial-gradient(640px 420px at -10% 110%,rgba(36,86,214,.45),transparent 65%),
+      linear-gradient(150deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#f2f5ff; overflow:hidden; position:relative;
+  }
+  .hero::after{
+    content:"</>"; position:absolute; right:-10px; bottom:-46px;
+    font-family:"JetBrains Mono",monospace; font-weight:700; font-size:11rem; line-height:1;
+    color:rgba(255,255,255,.045); pointer-events:none;
+  }
+  .hero-inner{padding:64px 0 56px;display:grid;grid-template-columns:1.25fr .85fr;gap:48px;align-items:center;position:relative;z-index:1}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;
+    border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.06);
+  }
+  .status .dot{width:9px;height:9px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.18)}
+  h1{font-size:clamp(2.5rem,6.2vw,4.3rem);line-height:1.08;letter-spacing:-.025em;margin:20px 0 6px;font-weight:900}
+  h1 .accent{color:var(--orange);white-space:nowrap}
+  .role{font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:600;color:#c6d2f2;margin:0 0 18px}
+  .role strong{color:#fff}
+  .hero p.lead{color:#aebadd;max-width:56ch;margin:0 0 28px;font-size:1.02rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:.95rem;
+    padding:13px 22px;border-radius:14px;min-height:48px;border:1px solid transparent;transition:transform .15s ease,filter .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--orange);color:#fff}
+  .btn-ghost{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.28)}
+  .btn svg{flex:none}
+
+  /* code card */
+  .code-card{
+    background:rgba(7,12,28,.72);border:1px solid rgba(255,255,255,.16);border-radius:18px;
+    box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;
+  }
+  .code-head{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .code-head i{width:11px;height:11px;border-radius:50%;display:block}
+  .code-head i:nth-child(1){background:#ff5f57}.code-head i:nth-child(2){background:#febc2e}.code-head i:nth-child(3){background:#28c840}
+  .code-head span{margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:.78rem;color:#8fa0c9}
+  .code-body{padding:20px 22px 22px;font-family:"JetBrains Mono",monospace;font-size:.86rem;line-height:1.85}
+  @media (max-width:480px){.code-body{padding:16px;font-size:.74rem;line-height:1.8}}
+  .code-body .k{color:#ff9d5c}.code-body .s{color:#8fe3b8}.code-body .p{color:#c6d2f2}.code-body .c{color:#63749e}
+  .code-body div{white-space:pre}
+
+  .hero-facts{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);
+    border-top:1px solid rgba(255,255,255,.14);position:relative;z-index:1;
+  }
+  .fact{background:rgba(9,15,34,.55);padding:20px 22px}
+  .fact b{display:block;font-size:1.05rem;line-height:1.35}
+  .fact span{color:#93a4cc;font-size:.83rem}
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;gap:36px;padding:48px 0 44px}
+    .hero-facts{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:480px){
+    .hero-facts{grid-template-columns:1fr 1fr}
+    .fact{padding:16px}
+    h1 .accent{white-space:normal}
+  }
+
+  /* ---------- Sections ---------- */
+  section{padding:72px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px;flex-wrap:wrap}
+  .sec-num{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--orange);font-size:.95rem}
+  h2{font-size:clamp(1.7rem,3.6vw,2.3rem);letter-spacing:-.02em;margin:0;font-weight:800;line-height:1.2}
+  .sec-head p{margin:0;color:var(--muted);flex-basis:100%;max-width:68ch}
+  @media (max-width:640px){section{padding-top:52px}}
+
+  /* Content is always visible; .in only settles a gentle rise when JS runs. */
+  .reveal{opacity:1;transform:none}
+  @keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+  .reveal.in{animation:rise .45s ease}
+  @media (prefers-reduced-motion: reduce){.reveal.in{animation:none}}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:24px;align-items:stretch}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+  .card p{margin:0 0 14px;color:var(--muted)}
+  .card p:last-child{margin-bottom:0}
+  .card p strong{color:var(--ink)}
+  .goal-card{background:var(--navy);color:#e8eeff;border-color:transparent;display:flex;flex-direction:column}
+  .goal-card h3{margin:0 0 10px;font-size:1.15rem}
+  .goal-card p{color:#aebadd}
+  .goal-card .btn{margin-top:auto;align-self:flex-start}
+  .goal-tag{font-family:"JetBrains Mono",monospace;font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--orange);text-transform:uppercase;margin-bottom:12px}
+  @media (max-width:820px){.about-grid{grid-template-columns:1fr}}
+
+  /* skills */
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .skill-card h3{margin:0 0 6px;font-size:1.12rem;display:flex;align-items:center;gap:11px}
+  .skill-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+  .ico-blue{background:var(--blue-soft);color:var(--blue)}
+  .ico-orange{background:var(--orange-soft);color:var(--orange)}
+  .ico-green{background:var(--green-soft);color:var(--green)}
+  .ico-violet{background:var(--violet-soft);color:var(--violet)}
+  .skill-card>p{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+  .tags{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0;padding:0}
+  .tags li{
+    font-weight:600;font-size:.9rem;padding:8px 15px;border-radius:999px;
+    background:var(--surface-2);border:1px solid var(--line);
+  }
+  .tags li.hot{background:var(--orange-soft);border-color:transparent;color:var(--orange)}
+  @media (max-width:820px){.skills-grid{grid-template-columns:1fr}}
+
+  /* projects */
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+  .filter-btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--muted);
+    font-weight:700;font-size:.9rem;padding:10px 18px;border-radius:999px;min-height:42px;
+  }
+  .filter-btn:hover{color:var(--ink)}
+  .filter-btn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){
+    .filter-btn[aria-pressed="true"]{background:var(--orange);border-color:var(--orange)}
+  }
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .project{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  }
+  .project[hidden]{display:none!important}
+  .thumb{min-height:210px;position:relative;display:grid;place-items:center;padding:28px;overflow:hidden}
+  .thumb-perfume{background:linear-gradient(140deg,#b8326e,#f26a1b)}
+  .thumb-hr{background:linear-gradient(140deg,#2456d6,#16234a)}
+  .thumb-library{background:linear-gradient(140deg,#0e8a5f,#075c3e)}
+  .thumb-school{background:linear-gradient(140deg,#2456d6,#f26a1b)}
+  .thumb-db{background:linear-gradient(140deg,#0d1730,#6d3bd1)}
+  .thumb-web{background:linear-gradient(140deg,#6d3bd1,#3d1e80)}
+  .thumb .big-ico{color:rgba(255,255,255,.92);filter:drop-shadow(0 14px 24px rgba(0,0,0,.3))}
+  .thumb .chip{
+    position:absolute;top:16px;left:16px;background:rgba(255,255,255,.16);color:#fff;
+    font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.06em;
+    padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.25);text-transform:uppercase;
+  }
+  .thumb .stat{
+    position:absolute;bottom:16px;right:16px;background:rgba(7,12,28,.55);color:#fff;
+    font-weight:700;font-size:.85rem;padding:7px 13px;border-radius:10px;backdrop-filter:blur(4px);
+  }
+  .project-body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+  .project-body h3{margin:0 0 8px;font-size:1.28rem;letter-spacing:-.01em;line-height:1.35}
+  .project-body .desc{color:var(--muted);margin:0 0 16px;font-size:.96rem}
+  .project-body .tags{margin-top:auto}
+  .tags li.small{font-size:.8rem;padding:6px 12px;font-family:"JetBrains Mono",monospace;font-weight:500}
+  @media (max-width:860px){
+    .projects{grid-template-columns:1fr}
+  }
+
+  /* activities */
+  .activity-card{padding:8px 30px}
+  .activity-row{display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--line)}
+  .activity-row:last-child{border-bottom:none}
+  .activity-ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none}
+  .activity-row h3{margin:2px 0 4px;font-size:1.08rem;line-height:1.4}
+  .activity-row p{margin:0;color:var(--muted);font-size:.95rem}
+  @media (max-width:560px){
+    .activity-card{padding:4px 22px}
+    .activity-row{gap:14px;padding:18px 0}
+  }
+
+  /* CV summary */
+  .cv-card{padding:0;overflow:hidden}
+  .cv-top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:28px 30px;border-bottom:1px solid var(--line)}
+  .cv-top h3{margin:0;font-size:1.3rem}
+  .cv-top p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+  .btn-solid{background:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-solid{background:var(--orange)}}
+  .cv-rows{display:grid;grid-template-columns:1fr 1fr}
+  .cv-row{padding:22px 30px;border-bottom:1px solid var(--line)}
+  .cv-row:nth-child(odd){border-right:1px solid var(--line)}
+  .cv-row h4{margin:0 0 8px;font-family:"JetBrains Mono",monospace;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--orange)}
+  .cv-row p{margin:0;color:var(--muted);font-size:.95rem}
+  .cv-row p strong{color:var(--ink)}
+  @media (max-width:720px){
+    .cv-rows{grid-template-columns:1fr}
+    .cv-row:nth-child(odd){border-right:none}
+    .cv-row:last-child{border-bottom:none}
+  }
+
+  /* contact */
+  .contact{
+    margin:72px 0 64px;border-radius:26px;padding:52px clamp(24px,5vw,56px);color:#f2f5ff;position:relative;overflow:hidden;
+    background:
+      radial-gradient(480px 280px at 100% 0%,rgba(242,106,27,.4),transparent 65%),
+      linear-gradient(150deg,var(--navy),var(--navy-2));
+  }
+  .contact h2{color:#fff}
+  .contact>p{color:#aebadd;max-width:58ch;margin:12px 0 30px}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .contact-item{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:20px 22px;
+  }
+  .contact-item span{display:block;font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#93a4cc;margin-bottom:6px}
+  .contact-item a.value{font-weight:700;font-size:1.06rem;text-decoration:none;word-break:break-all;display:inline-block;padding:4px 0;min-height:36px}
+  .contact-item a.value:hover{color:#ffb27d}
+  .contact-item-wide{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;padding:16px 22px}
+  .contact-item-wide span{margin-bottom:0}
+  .value-static{font-weight:700;font-size:1.06rem}
+  .copy-btn{
+    margin-top:10px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);
+    font-weight:600;font-size:.86rem;padding:9px 16px;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.18)}
+  @media (max-width:720px){.contact-grid{grid-template-columns:1fr}}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:.9rem}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+  .foot-inner a{font-weight:600;text-decoration:none;padding:8px 0;display:inline-block;min-height:36px}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--navy);color:#fff;font-weight:600;font-size:.92rem;
+    padding:13px 22px;border-radius:18px;box-shadow:0 16px 36px rgba(0,0,0,.3);
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:80;max-width:calc(100vw - 40px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Trần Xuân Trường — về đầu trang">
+      <span class="brand-mark" aria-hidden="true">TX</span>
+      <span>Trần Xuân Trường<small>Phát triển phần mềm · FPT PolySchool</small></span>
+    </a>
+    <nav class="nav-links" id="site-nav" aria-label="Mục lục">
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#ky-nang">Kỹ năng</a>
+      <a href="#du-an">Dự án</a>
+      <a href="#hoat-dong">Hoạt động</a>
+      <a href="#cv">CV</a>
+    </nav>
+    <a class="nav-cta" href="#lien-he">Liên hệ</a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu điều hướng">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="status"><span class="dot" aria-hidden="true"></span> Sẵn sàng ứng tuyển thực tập / lập trình viên backend</span>
+      <h1>Trần Xuân <span class="accent">Trường</span></h1>
+      <p class="role">Sinh viên năm cuối ngành <strong>Công nghệ Thông tin – Phát triển phần mềm</strong> — <strong>FPT PolySchool</strong></p>
+      <p class="lead">Mình định hướng trở thành lập trình viên backend trong môi trường năng động — học hỏi quy trình phát triển phần mềm thực tế, viết code sạch và làm việc theo Agile. Nền tảng của mình gồm Java, C#, JavaScript cùng cơ sở dữ liệu SQL Server và MySQL.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#du-an">
+          Xem dự án
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="mailto:truongtxtb001539@gmail.com">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Gửi email cho mình
+        </a>
+      </div>
+    </div>
+    <div class="code-card" aria-hidden="true">
+      <div class="code-head"><i></i><i></i><i></i><span>truong.js</span></div>
+      <div class="code-body">
+        <div><span class="c">// Hồ sơ của mình</span></div>
+        <div><span class="k">const</span> <span class="p">truong</span> = {</div>
+        <div>  ten: <span class="s">"Trần Xuân Trường"</span>,</div>
+        <div>  nganh: <span class="s">"CNTT – Phát triển phần mềm"</span>,</div>
+        <div>  truong: <span class="s">"FPT PolySchool — năm cuối"</span>,</div>
+        <div>  kyNang: [<span class="s">"Java"</span>, <span class="s">"C#"</span>,</div>
+        <div>           <span class="s">"JavaScript"</span>, <span class="s">"SQL"</span>],</div>
+        <div>  mucTieu: <span class="s">"Lập trình viên backend"</span></div>
+        <div>};</div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-facts">
+      <div class="fact"><b>FPT PolySchool</b><span>Nơi đang theo học · năm cuối</span></div>
+      <div class="fact"><b>Biên Hòa, Đồng Nai</b><span>Nơi sinh sống</span></div>
+      <div class="fact"><b>Java · C# · JavaScript</b><span>Ngôn ngữ lập trình chính</span></div>
+      <div class="fact"><b>6 dự án</b><span>Phần mềm, web &amp; cơ sở dữ liệu</span></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="gioi-thieu">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span><h2>Giới thiệu</h2>
+    </div>
+    <div class="about-grid">
+      <div class="card reveal">
+        <p>Xin chào, mình là <strong>Trần Xuân Trường</strong>, sinh viên năm cuối ngành <strong>Công nghệ Thông tin – Phát triển phần mềm</strong> tại <strong>FPT PolySchool</strong>, hiện sinh sống ở Biên Hòa, Đồng Nai.</p>
+        <p>Trong quá trình học, mình đã làm các dự án phần mềm quản lý, website và thiết kế cơ sở dữ liệu với <strong>Java, C#, JavaScript</strong> cùng <strong>SQL Server, MySQL</strong> — từ phần mềm quản lý bán nước hoa, hệ thống quản lý nhân sự nội bộ đến quản lý thư viện bằng WinForm C#.</p>
+        <p>Mình chú trọng <strong>viết code sạch</strong>, <strong>làm việc nhóm</strong> và <strong>quản lý thời gian</strong> để hoàn thành sản phẩm đúng tiến độ.</p>
+      </div>
+      <div class="card goal-card reveal">
+        <div class="goal-tag">Mục tiêu nghề nghiệp</div>
+        <h3>Trở thành lập trình viên backend</h3>
+        <p>Mình mong muốn làm việc trong môi trường năng động để học hỏi quy trình phát triển phần mềm thực tế, rèn thói quen viết code sạch và làm việc theo Agile cùng đội ngũ chuyên nghiệp.</p>
+        <a class="btn btn-primary" href="#lien-he">Trao đổi với mình</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ky-nang">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span><h2>Kỹ năng</h2>
+      <p>Các kỹ năng mình đã học và áp dụng trong những dự án bên dưới.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="card skill-card reveal">
+        <h3>
+          <span class="skill-ico ico-blue" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
+          </span>
+          Ngôn ngữ lập trình
+        </h3>
+        <p>Ba ngôn ngữ chính mình dùng để xây dựng phần mềm quản lý và các ứng dụng web.</p>
+        <ul class="tags">
+          <li class="hot">Java</li>
+          <li class="hot">C#</li>
+          <li class="hot">JavaScript</li>
+        </ul>
+      </div>
+      <div class="card skill-card reveal">
+        <h3>
+          <span class="skill-ico ico-orange" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </span>
+          Phát triển web
+        </h3>
+        <p>Thiết kế và lập trình giao diện website, từ trang thông tin trường học đến portfolio cá nhân.</p>
+        <ul class="tags">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>Bootstrap</li>
+        </ul>
+      </div>
+      <div class="card skill-card reveal">
+        <h3>
+          <span class="skill-ico ico-green" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+          </span>
+          Cơ sở dữ liệu
+        </h3>
+        <p>Thiết kế cơ sở dữ liệu, truy vấn và kết nối dữ liệu cho các hệ thống quản lý.</p>
+        <ul class="tags">
+          <li>SQL Server</li>
+          <li>MySQL</li>
+        </ul>
+      </div>
+      <div class="card skill-card reveal">
+        <h3>
+          <span class="skill-ico ico-violet" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+          </span>
+          Công cụ &amp; kỹ năng mềm
+        </h3>
+        <p>Công cụ mình dùng hằng ngày khi code, quản lý mã nguồn và phác thảo giao diện, cùng kỹ năng phối hợp trong nhóm.</p>
+        <ul class="tags">
+          <li>Visual Studio</li>
+          <li>Git</li>
+          <li>Figma (cơ bản)</li>
+          <li>Làm việc nhóm</li>
+          <li>Quản lý thời gian</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="du-an">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span><h2>Dự án nổi bật</h2>
+      <p>Sáu dự án phần mềm gắn với ngành học: phần mềm quản lý, website và thiết kế cơ sở dữ liệu.</p>
+    </div>
+
+    <div class="filters reveal" role="group" aria-label="Lọc dự án theo loại">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tất cả</button>
+      <button type="button" class="filter-btn" data-filter="software" aria-pressed="false">Phần mềm quản lý</button>
+      <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+      <button type="button" class="filter-btn" data-filter="database" aria-pressed="false">Cơ sở dữ liệu</button>
+    </div>
+
+    <div class="projects">
+      <article class="project reveal" data-cat="software">
+        <div class="thumb thumb-perfume">
+          <span class="chip">Phần mềm quản lý</span>
+          <svg class="big-ico" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10V7h4v3"/><path d="M11 7V4h2v3"/><rect x="8" y="10" width="8" height="10" rx="1.5"/><path d="M8 14.5h8M17.5 4h.01M19.5 6h.01M19.5 2.5h.01"/></svg>
+          <span class="stat">Hóa đơn · Doanh thu</span>
+        </div>
+        <div class="project-body">
+          <h3>Phần mềm quản lý bán nước hoa</h3>
+          <p class="desc">Phần mềm hỗ trợ cửa hàng nước hoa quản lý sản phẩm, lập hóa đơn bán hàng, quản lý khách hàng và thống kê doanh thu.</p>
+          <ul class="tags">
+            <li class="small">Sản phẩm</li>
+            <li class="small">Hóa đơn</li>
+            <li class="small">Khách hàng</li>
+            <li class="small">Doanh thu</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project reveal" data-cat="software">
+        <div class="thumb thumb-hr">
+          <span class="chip">Phần mềm quản lý</span>
+          <svg class="big-ico" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18.5 14.6c1.7.9 2.5 2.7 2.5 5.4"/></svg>
+          <span class="stat">Nhân viên · Phòng ban</span>
+        </div>
+        <div class="project-body">
+          <h3>Hệ thống quản lý nhân sự nội bộ</h3>
+          <p class="desc">Hệ thống quản lý thông tin nhân viên và phòng ban, hỗ trợ tra cứu, cập nhật hồ sơ và báo cáo nhân sự cho nội bộ doanh nghiệp.</p>
+          <ul class="tags">
+            <li class="small">Nhân viên</li>
+            <li class="small">Phòng ban</li>
+            <li class="small">Hồ sơ</li>
+            <li class="small">Báo cáo</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project reveal" data-cat="software">
+        <div class="thumb thumb-library">
+          <span class="chip">Phần mềm quản lý</span>
+          <svg class="big-ico" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+          <span class="stat">04/2025 – 05/2025</span>
+        </div>
+        <div class="project-body">
+          <h3>Quản lý thư viện — WinForm C#</h3>
+          <p class="desc">Ứng dụng quản lý thư viện: thiết kế giao diện, xử lý dữ liệu và kết nối SQL Server.</p>
+          <ul class="tags">
+            <li class="small">C# WinForm</li>
+            <li class="small">SQL Server</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project reveal" data-cat="web">
+        <div class="thumb thumb-school">
+          <span class="chip">Website</span>
+          <svg class="big-ico" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 9H2z"/><path d="M4 9v11M20 9v11M2 20h20"/><path d="M10 20v-5h4v5M8.5 12.5h.01M15.5 12.5h.01"/></svg>
+          <span class="stat">04/2025 – 05/2025</span>
+        </div>
+        <div class="project-body">
+          <h3>Xây dựng trang web trường học</h3>
+          <p class="desc">Thiết kế, lên ý tưởng và lập trình giao diện website thông tin trường học.</p>
+          <ul class="tags">
+            <li class="small">HTML</li>
+            <li class="small">CSS</li>
+            <li class="small">JavaScript</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project reveal" data-cat="database">
+        <div class="thumb thumb-db">
+          <span class="chip">Cơ sở dữ liệu</span>
+          <svg class="big-ico" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+          <span class="stat">01/2025 – 03/2025</span>
+        </div>
+        <div class="project-body">
+          <h3>Thiết kế cơ sở dữ liệu quản lý phòng ban</h3>
+          <p class="desc">Dự án môn Quản trị cơ sở dữ liệu: hệ thống quản lý nhân viên theo phòng ban — thiết kế cơ sở dữ liệu, truy vấn và báo cáo.</p>
+          <ul class="tags">
+            <li class="small">SQL Server</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project reveal" data-cat="web">
+        <div class="thumb thumb-web">
+          <span class="chip">Website cá nhân</span>
+          <svg class="big-ico" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><path d="M5.5 6.5h.01M8.5 6.5h.01"/><path d="m10 13-2 2 2 2M14 13l2 2-2 2"/></svg>
+          <span class="stat">Chính là trang này</span>
+        </div>
+        <div class="project-body">
+          <h3>Website Portfolio cá nhân</h3>
+          <p class="desc">Trang giới thiệu bản thân, kỹ năng và dự án — chính là website bạn đang xem. Giao diện responsive, có lọc dự án theo loại, menu điện thoại và liên hệ nhanh qua email / điện thoại.</p>
+          <ul class="tags">
+            <li class="small">HTML</li>
+            <li class="small">CSS</li>
+            <li class="small">JavaScript</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="hoat-dong">
+    <div class="sec-head reveal">
+      <span class="sec-num">04</span><h2>Hoạt động</h2>
+      <p>Các sự kiện và workshop mình đã tham gia trong thời gian học tại FPT.</p>
+    </div>
+    <div class="card activity-card reveal">
+      <div class="activity-row">
+        <span class="activity-ico ico-orange" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+        </span>
+        <div>
+          <h3>Workshop “Hướng nghiệp lập trình viên” tại FPT</h3>
+          <p>Tham gia workshop định hướng nghề nghiệp dành cho sinh viên theo đuổi lập trình.</p>
+        </div>
+      </div>
+      <div class="activity-row">
+        <span class="activity-ico ico-blue" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+        </span>
+        <div>
+          <h3>Các workshop IT</h3>
+          <p>Tham gia các buổi workshop về công nghệ thông tin để cập nhật kiến thức chuyên ngành.</p>
+        </div>
+      </div>
+      <div class="activity-row">
+        <span class="activity-ico ico-green" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg>
+        </span>
+        <div>
+          <h3>Open Day</h3>
+          <p>Tham gia sự kiện Open Day của trường.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="sec-head reveal">
+      <span class="sec-num">05</span><h2>CV tóm tắt</h2>
+      <p>Bản tóm tắt một trang của hồ sơ — bấm nút để tải về file văn bản, tiện đính kèm khi ứng tuyển.</p>
+    </div>
+    <div class="card cv-card reveal">
+      <div class="cv-top">
+        <div>
+          <h3>Trần Xuân Trường</h3>
+          <p>Sinh viên năm cuối ngành Công nghệ Thông tin – Phát triển phần mềm, FPT PolySchool · Biên Hòa, Đồng Nai</p>
+        </div>
+        <button type="button" class="btn btn-solid" id="download-cv">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+          Tải CV (.txt)
+        </button>
+      </div>
+      <div class="cv-rows">
+        <div class="cv-row">
+          <h4>Học vấn</h4>
+          <p><strong>FPT PolySchool</strong> — ngành Công nghệ Thông tin – Phát triển phần mềm, sinh viên năm cuối.</p>
+        </div>
+        <div class="cv-row">
+          <h4>Mục tiêu</h4>
+          <p>Trở thành <strong>lập trình viên backend</strong> trong môi trường năng động; học hỏi quy trình phát triển phần mềm thực tế, viết code sạch, làm việc theo Agile.</p>
+        </div>
+        <div class="cv-row">
+          <h4>Kỹ năng</h4>
+          <p>Java, C#, JavaScript; HTML, CSS, Bootstrap; SQL Server, MySQL; Visual Studio, Git, Figma (cơ bản); làm việc nhóm, quản lý thời gian.</p>
+        </div>
+        <div class="cv-row">
+          <h4>Dự án tiêu biểu</h4>
+          <p>Phần mềm quản lý bán nước hoa; hệ thống quản lý nhân sự nội bộ; quản lý thư viện WinForm C#; trang web trường học; cơ sở dữ liệu quản lý phòng ban; website portfolio cá nhân.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact reveal" id="lien-he">
+    <span class="sec-num">06</span>
+    <h2 style="margin-top:6px">Liên hệ với mình</h2>
+    <p>Bạn muốn trao đổi về cơ hội thực tập, vị trí lập trình viên backend hoặc một dự án phần mềm? Cứ nhắn cho mình qua email hoặc điện thoại bên dưới nhé.</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span>Email</span>
+        <a class="value" href="mailto:truongtxtb001539@gmail.com">truongtxtb001539@gmail.com</a>
+        <br>
+        <button type="button" class="copy-btn" data-copy="truongtxtb001539@gmail.com" data-label="email">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Sao chép email
+        </button>
+      </div>
+      <div class="contact-item">
+        <span>Điện thoại</span>
+        <a class="value" href="tel:+84852354639">085 235 4639</a>
+        <br>
+        <button type="button" class="copy-btn" data-copy="0852354639" data-label="số điện thoại">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Sao chép số điện thoại
+        </button>
+      </div>
+      <div class="contact-item contact-item-wide">
+        <span>Địa chỉ</span>
+        <strong class="value-static">Biên Hòa, Đồng Nai</strong>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 Trần Xuân Trường · Công nghệ Thông tin – Phát triển phần mềm, FPT PolySchool</span>
+    <a href="#top">Về đầu trang ↑</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Toast */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+  }
+
+  /* Copy email / phone */
+  function copyText(text, label){
+    function done(){ showToast("Đã sao chép " + label + ": " + text); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ showToast("Không sao chép được, bạn copy tay giúp mình nhé: " + text); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-label"));
+    });
+  });
+
+  /* Project filter */
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var projects = document.querySelectorAll(".project");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      var shown = 0;
+      projects.forEach(function(card){
+        var match = (f === "all" || card.getAttribute("data-cat") === f);
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      var names = { all:"dự án", software:"dự án phần mềm quản lý", web:"dự án web", database:"dự án cơ sở dữ liệu" };
+      showToast("Hiển thị " + shown + " " + names[f]);
+    });
+  });
+
+  /* Download CV as text file */
+  var cvText = [
+    "TRẦN XUÂN TRƯỜNG",
+    "Sinh viên năm cuối ngành Công nghệ Thông tin – Phát triển phần mềm",
+    "FPT PolySchool · Biên Hòa, Đồng Nai",
+    "Email: truongtxtb001539@gmail.com",
+    "Điện thoại: 085 235 4639",
+    "",
+    "MỤC TIÊU",
+    "Trở thành lập trình viên backend trong môi trường năng động; học hỏi",
+    "quy trình phát triển phần mềm thực tế, viết code sạch, làm việc theo Agile.",
+    "",
+    "HỌC VẤN",
+    "FPT PolySchool — Ngành Công nghệ Thông tin – Phát triển phần mềm",
+    "(sinh viên năm cuối)",
+    "",
+    "KỸ NĂNG",
+    "- Ngôn ngữ lập trình: Java, C#, JavaScript",
+    "- Phát triển web: HTML, CSS, Bootstrap",
+    "- Cơ sở dữ liệu: SQL Server, MySQL",
+    "- Công cụ: Visual Studio, Git, Figma (cơ bản)",
+    "- Làm việc nhóm, quản lý thời gian",
+    "",
+    "DỰ ÁN NỔI BẬT",
+    "1. Phần mềm quản lý bán nước hoa",
+    "   Quản lý sản phẩm, lập hóa đơn bán hàng, quản lý khách hàng,",
+    "   thống kê doanh thu cho cửa hàng nước hoa.",
+    "2. Hệ thống quản lý nhân sự nội bộ",
+    "   Quản lý thông tin nhân viên, phòng ban; tra cứu/cập nhật hồ sơ;",
+    "   báo cáo nhân sự.",
+    "3. Quản lý thư viện — WinForm C# (04/2025–05/2025)",
+    "   Thiết kế giao diện, xử lý dữ liệu, kết nối SQL Server.",
+    "   Công nghệ: C# WinForm, SQL Server.",
+    "4. Xây dựng trang web trường học (04/2025–05/2025)",
+    "   Thiết kế, lên ý tưởng, lập trình giao diện website thông tin trường học.",
+    "   Công nghệ: HTML, CSS, JavaScript.",
+    "5. Thiết kế cơ sở dữ liệu quản lý phòng ban (01/2025–03/2025)",
+    "   Dự án môn Quản trị cơ sở dữ liệu: hệ thống quản lý nhân viên theo",
+    "   phòng ban; thiết kế cơ sở dữ liệu, truy vấn, báo cáo.",
+    "   Công nghệ: SQL Server.",
+    "6. Website Portfolio cá nhân",
+    "   Trang giới thiệu bản thân, kỹ năng và dự án; giao diện responsive,",
+    "   lọc dự án theo loại, liên hệ nhanh qua email/điện thoại.",
+    "   Công nghệ: HTML, CSS, JavaScript.",
+    "",
+    "HOẠT ĐỘNG",
+    "- Workshop \"Hướng nghiệp lập trình viên\" tại FPT",
+    "- Các workshop IT",
+    "- Open Day",
+    ""
+  ].join("\n");
+
+  document.getElementById("download-cv").addEventListener("click", function(){
+    var blob = new Blob(["\ufeff" + cvText], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "CV-Tran-Xuan-Truong.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    showToast("Đã tải CV của Trần Xuân Trường");
+  });
+
+  /* Phone menu */
+  var menuBtn = document.getElementById("menu-btn");
+  var siteNav = document.getElementById("site-nav");
+  function setMenu(open){
+    siteNav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Đóng menu điều hướng" : "Mở menu điều hướng");
+  }
+  if (menuBtn && siteNav){
+    menuBtn.addEventListener("click", function(){
+      setMenu(!siteNav.classList.contains("open"));
+    });
+    siteNav.querySelectorAll("a").forEach(function(link){
+      link.addEventListener("click", function(){ setMenu(false); });
+    });
+    document.addEventListener("keydown", function(event){
+      if (event.key === "Escape" && siteNav.classList.contains("open")){
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+  }
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Active nav link */
+  var navLinks = document.querySelectorAll(".nav-links a");
+  var sections = ["gioi-thieu","ky-nang","du-an","hoat-dong","cv"].map(function(id){
+    return document.getElementById(id);
+  }).filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length){
+    var navIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          navLinks.forEach(function(link){
+            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    sections.forEach(function(s){ navIO.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
